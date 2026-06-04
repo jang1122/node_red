@@ -1,0 +1,689 @@
+[
+    {
+        "id": "518bf9c9f9fdd84c",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3196b1ab370491c7",
+        "type": "inject",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "str",
+        "x": 250,
+        "y": 200,
+        "wires": [
+            [
+                "8b0cadcdc7be9f03"
+            ]
+        ]
+    },
+    {
+        "id": "8b0cadcdc7be9f03",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\capture_astra.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "capture_astra",
+        "x": 460,
+        "y": 200,
+        "wires": [
+            [
+                "16287ad9cb715a39"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "16287ad9cb715a39",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\process_ai.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "process_ai",
+        "x": 730,
+        "y": 200,
+        "wires": [
+            [
+                "22bd51433c2039ca"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "22bd51433c2039ca",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "cont",
+                "v": "Box Found",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "Box Not Found",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 930,
+        "y": 200,
+        "wires": [
+            [
+                "579b7f4062ef7c39"
+            ],
+            [
+                "7fdeae0448c865b8"
+            ]
+        ]
+    },
+    {
+        "id": "691648a6e3f3a6f5",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "Sucess_sent_location",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "16",
+        "address": "1025",
+        "quantity": "3",
+        "x": 1360,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "579b7f4062ef7c39",
+        "type": "function",
+        "z": "518bf9c9f9fdd84c",
+        "name": "function 1",
+        "func": "let rawText = msg.payload;\n\nif (rawText) {\n    let heightMatch = rawText.match(/height:\\s*(-?\\d+)/);\n    let xMatch = rawText.match(/X:\\s*(-?\\d+)/);\n    let yMatch = rawText.match(/Y:\\s*(-?\\d+)/);\n\n    if (heightMatch && xMatch && yMatch) {\n        let z_val = parseInt(heightMatch[1]);\n        let x_val = parseInt(xMatch[1]);\n        let y_val = parseInt(yMatch[1]);\n\n        // เทียบฐานระยะที่ 1000 มม. (สูงกว่าได้บวก ต่ำกว่าได้ลบ)\n        z_val = z_val - 1000;\n        x_val = x_val - 200;\n\n        // ระบบแปลงค่าติดลบเข้าฟอร์แมต Modbus 16-bit (Two's Complement)\n        let modbus_x = x_val < 0 ? (65536 + x_val) : x_val;\n        let modbus_y = y_val < 0 ? (65536 + y_val) : y_val;\n        let modbus_z = z_val < 0 ? (65536 + z_val) : z_val;\n\n        // 🟢 1. เตรียมข้อมูลพิกัดส่งออก \"ขาบน\" (Sucess_sent_location)\n        let msgCoordinates = { payload: [modbus_x, modbus_y, modbus_z] };\n\n        // 🔵 2. เตรียมข้อมูลสัญญาณส่งออก \"ขาล่าง\" (confirm_send)\n        let msgTrigger = { payload: 1 };\n\n        // 🚀 เอาหน่วงเวลาออกแล้ว ส่งข้อมูลออกพร้อมกันทั้ง 2 ขาทันที\n        return [msgCoordinates, msgTrigger];\n    }\n}\n\nreturn [null, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 140,
+        "wires": [
+            [
+                "691648a6e3f3a6f5",
+                "0f741512e8f702f3",
+                "5135270fa52413a6"
+            ]
+        ]
+    },
+    {
+        "id": "ee2ca3e7d875bd21",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "confirm_send",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "6",
+        "address": "1074",
+        "quantity": 1,
+        "x": 1480,
+        "y": 160,
+        "wires": [
+            [
+                "50f8bc1bdb7e6033"
+            ]
+        ]
+    },
+    {
+        "id": "50f8bc1bdb7e6033",
+        "type": "modpackqt-master-read",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "3",
+        "address": "1084",
+        "quantity": 1,
+        "pollInterval": "0",
+        "x": 1730,
+        "y": 160,
+        "wires": [
+            [
+                "f53cfc27ed59b88e",
+                "83c35c111ad46ab0"
+            ]
+        ]
+    },
+    {
+        "id": "f53cfc27ed59b88e",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 1990,
+        "y": 160,
+        "wires": [
+            [
+                "f07655bfc87b6753"
+            ],
+            [
+                "a724529b712ebaf9",
+                "f666bdabd651f4d2"
+            ]
+        ]
+    },
+    {
+        "id": "f07655bfc87b6753",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\capture_astra.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "capture_astra",
+        "x": 2220,
+        "y": 160,
+        "wires": [
+            [
+                "d0a01abbdf7992d7"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "d0a01abbdf7992d7",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\process_ai_with_rotate.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "process_ai_with_rotate",
+        "x": 2510,
+        "y": 160,
+        "wires": [
+            [
+                "7504d61816262f7f"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "a724529b712ebaf9",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "3",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1830,
+        "y": 280,
+        "wires": [
+            [
+                "50f8bc1bdb7e6033"
+            ]
+        ]
+    },
+    {
+        "id": "0f741512e8f702f3",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1230,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "f666bdabd651f4d2",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2200,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "83c35c111ad46ab0",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1980,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "7f1eb90d52e97268",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "confirm_send",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "6",
+        "address": "1094",
+        "quantity": 1,
+        "x": 3540,
+        "y": 120,
+        "wires": [
+            [
+                "2e960ec481e27c6b"
+            ]
+        ]
+    },
+    {
+        "id": "7504d61816262f7f",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "cont",
+                "v": "Box Found",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "Box Not Found",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 2910,
+        "y": 160,
+        "wires": [
+            [
+                "b03f330ea3dc1a33"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "0dcfbd8941ed95c2",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "Sucess_sent_location",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "16",
+        "address": "1025",
+        "quantity": "4",
+        "x": 3340,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b03f330ea3dc1a33",
+        "type": "function",
+        "z": "518bf9c9f9fdd84c",
+        "name": "function 2",
+        "func": "let rawText = msg.payload;\n\nif (rawText) {\n    let heightMatch = rawText.match(/height:\\s*(-?\\d+)/);\n    let xMatch = rawText.match(/X:\\s*(-?\\d+)/);\n    let yMatch = rawText.match(/Y:\\s*(-?\\d+)/);\n    let angleMatch = rawText.match(/Angle:\\s*(-?\\d+)/); // 🛠️ ดักจับมุมองศาเพิ่ม\n\n    if (heightMatch && xMatch && yMatch) {\n        let z_val = parseInt(heightMatch[1]);\n        let x_val = parseInt(xMatch[1]);\n        let y_val = parseInt(yMatch[1]);\n        let angle_val = angleMatch ? parseInt(angleMatch[1]) : 0; // ค่ามุมองศาจริง (ติดลบได้)\n\n        // แปลงค่ามุมเอียงติดลบให้อยู่ในรูปแบบ Modbus 16-bit \n        let modbus_angle = angle_val < 0 ? (65536 + angle_val) : angle_val;\n\n        // 🚀 ส่งแบบตรงๆ เพียวๆ เป็นอาร์เรย์ 4 ช่อง [ X, Y, Z, Angle ]\n        // ซึ่งจะบันทึกเรียงเข้าที่ Register 1025, 1026, 1027 และ 1028 อัตโนมัติ\n        let msgCoordinates = { payload: [x_val, y_val, z_val, modbus_angle] };\n        let msgTrigger = { payload: 1 };\n\n        return [msgCoordinates, msgTrigger];\n    }\n}\n\nreturn [null, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3120,
+        "y": 100,
+        "wires": [
+            [
+                "0dcfbd8941ed95c2",
+                "1c884220c9dc01d1",
+                "ee9a58c5bec76bd4"
+            ]
+        ]
+    },
+    {
+        "id": "1c884220c9dc01d1",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3340,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ee9a58c5bec76bd4",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 3320,
+        "y": 120,
+        "wires": [
+            [
+                "7f1eb90d52e97268"
+            ]
+        ]
+    },
+    {
+        "id": "2e960ec481e27c6b",
+        "type": "modpackqt-master-read",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "3",
+        "address": "1104",
+        "quantity": 1,
+        "pollInterval": "0",
+        "x": 3950,
+        "y": 120,
+        "wires": [
+            [
+                "d4d66e82be467d1b",
+                "ea1065eae8214992"
+            ]
+        ]
+    },
+    {
+        "id": "d4d66e82be467d1b",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 4140,
+        "y": 120,
+        "wires": [
+            [
+                "f2cdc87b0431c218"
+            ],
+            [
+                "0a577b4718b4b911"
+            ]
+        ]
+    },
+    {
+        "id": "0a577b4718b4b911",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 4020,
+        "y": 20,
+        "wires": [
+            [
+                "2e960ec481e27c6b"
+            ]
+        ]
+    },
+    {
+        "id": "f2cdc87b0431c218",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 2180,
+        "y": 640,
+        "wires": [
+            [
+                "8b0cadcdc7be9f03"
+            ]
+        ]
+    },
+    {
+        "id": "5135270fa52413a6",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1280,
+        "y": 180,
+        "wires": [
+            [
+                "ee2ca3e7d875bd21"
+            ]
+        ]
+    },
+    {
+        "id": "7fdeae0448c865b8",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "10",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1090,
+        "y": 300,
+        "wires": [
+            [
+                "8b0cadcdc7be9f03"
+            ]
+        ]
+    },
+    {
+        "id": "ea1065eae8214992",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4270,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "9da749a533ad793c",
+        "type": "catch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "scope": null,
+        "uncaught": false,
+        "x": 600,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0853fb349ef10f34",
+        "type": "modpackqt-config",
+        "name": "kewei",
+        "targetHost": "192.168.1.220",
+        "targetPort": 502,
+        "unitId": 1,
+        "masterMode": "tcp",
+        "serialPort": "",
+        "baudRate": 9600,
+        "parity": "none",
+        "dataBits": 8,
+        "stopBits": 1,
+        "timeoutMs": 3000,
+        "slaveEnabled": "",
+        "slaveHost": "0.0.0.0",
+        "slavePort": 1502
+    },
+    {
+        "id": "c7337788c819c3e4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus-modpackqt": "3.3.25"
+        }
+    }
+]
