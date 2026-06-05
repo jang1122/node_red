@@ -126,6 +126,45 @@ def main():
     box_height = best_box['z_value']
     final_angle = int(round(best_box['angle'])) # ปัดเศษมุมองศาเป็นจำนวนเต็ม
 
+    # 🛠️ แทรกระบบวาดกรอบแยกสีตามลอจิกเดิม (ไม่เปลี่ยนสัดส่วนรูปภาพ)
+    annotated_frame = c_image.copy()
+
+    for box in detected_boxes:
+        if is_obb:
+            xyxyxyxy = box.xyxyxyxy[0].cpu().numpy().astype(np.int32)
+            p_center_x = int(box.xywhr[0][0])
+            p_center_y = int(box.xywhr[0][1])
+            
+            if p_center_x == pixel_x and p_center_y == pixel_y:
+                color = (0, 255, 0)      # 🟢 สีเขียว (กล่องที่สูงที่สุด)
+                thickness = 3
+            else:
+                color = (255, 0, 0)      # 🔵 สีน้ำเงิน (กล่องอื่นๆ)
+                thickness = 2
+                
+            cv2.polylines(annotated_frame, [xyxyxyxy], isClosed=True, color=color, thickness=thickness)
+        else:
+            xyxy = box.xyxy[0].cpu().numpy().astype(np.int32)
+            x_min, y_min, x_max, y_max = xyxy
+            p_center_x = int((x_min + x_max) / 2)
+            p_center_y = int((y_min + y_max) / 2)
+            
+            if p_center_x == pixel_x and p_center_y == pixel_y:
+                color = (0, 255, 0)      # 🟢 สีเขียว (กล่องที่สูงที่สุด)
+                thickness = 3
+            else:
+                color = (255, 0, 0)      # 🔵 สีน้ำเงิน (กล่องอื่นๆ)
+                thickness = 2
+                
+            cv2.rectangle(annotated_frame, (x_min, y_min), (x_max, y_max), color, thickness)
+
+    # 🔴 มาร์กจุดกึ่งกลางสีแดงทึบลงบนชิ้นงานที่เลือก
+    cv2.circle(annotated_frame, (pixel_x, pixel_y), 6, (0, 0, 255), -1)
+
+    # 🛠️ แทรกระบบบันทึกภาพผลลัพธ์ทับที่ตำแหน่งเดิมเพื่อส่งเข้าระบบ HMI
+    output_image_path = os.path.join(save_dir, "detected_result.jpg")
+    cv2.imwrite(output_image_path, annotated_frame)
+
     # ตรีโกณมิติแปลงมิลลิเมตร
     center_img_x = img_width / 2.0
     center_img_y = img_height / 2.0

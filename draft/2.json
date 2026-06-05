@@ -1,0 +1,1068 @@
+[
+    {
+        "id": "518bf9c9f9fdd84c",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "035344fbf1ab82dd",
+        "type": "modpackqt-config",
+        "name": "ModPackQT Device",
+        "targetHost": "192.168.1.220",
+        "targetPort": 502,
+        "unitId": 1,
+        "masterMode": "tcp",
+        "serialPort": "",
+        "baudRate": 9600,
+        "parity": "none",
+        "dataBits": 8,
+        "stopBits": 1,
+        "timeoutMs": 3000,
+        "slaveEnabled": "",
+        "slaveHost": "0.0.0.0",
+        "slavePort": 1502
+    },
+    {
+        "id": "0853fb349ef10f34",
+        "type": "modpackqt-config",
+        "name": "kewei",
+        "targetHost": "192.168.1.220",
+        "targetPort": 502,
+        "unitId": 1,
+        "masterMode": "tcp",
+        "serialPort": "",
+        "baudRate": 9600,
+        "parity": "none",
+        "dataBits": 8,
+        "stopBits": 1,
+        "timeoutMs": 3000,
+        "slaveEnabled": "",
+        "slaveHost": "0.0.0.0",
+        "slavePort": 1502
+    },
+    {
+        "id": "545619ab363ff357",
+        "type": "python.config",
+        "name": "312",
+        "pythonPath": "C:\\Program Files\\Python312\\python.exe"
+    },
+    {
+        "id": "df8428996c26014a",
+        "type": "ui_tab",
+        "name": "Kewei",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f0a556ac4244db9e",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "60c189b7d6e21002",
+        "type": "ui_group",
+        "name": "Position",
+        "tab": "df8428996c26014a",
+        "order": 2,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "855be9be08929b24",
+        "type": "ui_group",
+        "name": "Group 2",
+        "tab": "df8428996c26014a",
+        "order": 1,
+        "disp": true,
+        "width": 6
+    },
+    {
+        "id": "3196b1ab370491c7",
+        "type": "inject",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "str",
+        "x": 250,
+        "y": 200,
+        "wires": [
+            [
+                "8b0cadcdc7be9f03"
+            ]
+        ]
+    },
+    {
+        "id": "8b0cadcdc7be9f03",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\capture_astra.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "capture_astra",
+        "x": 460,
+        "y": 200,
+        "wires": [
+            [
+                "16287ad9cb715a39"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "16287ad9cb715a39",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\process_ai.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "process_ai",
+        "x": 670,
+        "y": 140,
+        "wires": [
+            [
+                "22bd51433c2039ca",
+                "6032679aa411c80e"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "22bd51433c2039ca",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "cont",
+                "v": "Box Found",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "Box Not Found",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 930,
+        "y": 200,
+        "wires": [
+            [
+                "579b7f4062ef7c39"
+            ],
+            [
+                "7fdeae0448c865b8"
+            ]
+        ]
+    },
+    {
+        "id": "691648a6e3f3a6f5",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "Sucess_sent_location",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "16",
+        "address": "1025",
+        "quantity": "3",
+        "x": 1360,
+        "y": 100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "579b7f4062ef7c39",
+        "type": "function",
+        "z": "518bf9c9f9fdd84c",
+        "name": "function 1",
+        "func": "let rawText = msg.payload;\n\nif (rawText) {\n    let heightMatch = rawText.match(/height:\\s*(-?\\d+)/);\n    let xMatch = rawText.match(/X:\\s*(-?\\d+)/);\n    let yMatch = rawText.match(/Y:\\s*(-?\\d+)/);\n    let angleMatch = rawText.match(/Angle:\\s*(-?\\d+)/);\n\n    if (heightMatch && xMatch && yMatch) {\n        // 1. ดึงค่าดิบตรงๆ จากข้อความกล้อง\n        let z_raw = parseInt(heightMatch[1]);\n        let x_val = parseInt(xMatch[1]);\n        let y_val = parseInt(yMatch[1]);\n        let angle_val = 0\n\n        // 🛠️ ลอจิกแรกสุดที่คุยกัน: คำนวณความสูงกล่องจริงจากฐานระยะ 1000 มม.\n        let z_val = z_raw - 1000 ;\n\n        // 📦 ยัดรวมก้อนกลับมาเป็น Array 4 ช่องตรงๆ เพียวๆ เหมือนเดิม\n        msg.payload = [x_val, y_val, z_val, angle_val];\n\n        return msg;\n    }\n}\n\n// ถ้าไม่มีข้อมูลส่งมาให้ส่ง null เพื่อไม่ให้ระบบรวน\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 140,
+        "wires": [
+            [
+                "691648a6e3f3a6f5",
+                "0f741512e8f702f3",
+                "5135270fa52413a6",
+                "f3823fc6e9590e62",
+                "0302134209e8929a",
+                "45be568b8e89987c",
+                "847bf88419c9b3ee"
+            ]
+        ]
+    },
+    {
+        "id": "ee2ca3e7d875bd21",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "confirm_send",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "6",
+        "address": "1074",
+        "quantity": 1,
+        "x": 1480,
+        "y": 160,
+        "wires": [
+            [
+                "50f8bc1bdb7e6033"
+            ]
+        ]
+    },
+    {
+        "id": "50f8bc1bdb7e6033",
+        "type": "modpackqt-master-read",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "3",
+        "address": "1084",
+        "quantity": 1,
+        "pollInterval": "0",
+        "x": 1730,
+        "y": 160,
+        "wires": [
+            [
+                "f53cfc27ed59b88e",
+                "83c35c111ad46ab0"
+            ]
+        ]
+    },
+    {
+        "id": "f53cfc27ed59b88e",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 1990,
+        "y": 160,
+        "wires": [
+            [
+                "f07655bfc87b6753"
+            ],
+            [
+                "a724529b712ebaf9",
+                "f666bdabd651f4d2"
+            ]
+        ]
+    },
+    {
+        "id": "f07655bfc87b6753",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\capture_astra.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "capture_astra",
+        "x": 2220,
+        "y": 160,
+        "wires": [
+            [
+                "d0a01abbdf7992d7"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "d0a01abbdf7992d7",
+        "type": "exec",
+        "z": "518bf9c9f9fdd84c",
+        "command": "\"C:\\Program Files\\Python312\\python.exe\" C:\\Users\\USER\\Desktop\\node_red\\process_ai_with_rotate.py",
+        "addpay": "",
+        "append": "",
+        "useSpawn": "false",
+        "timer": "",
+        "winHide": false,
+        "oldrc": false,
+        "name": "process_ai_with_rotate",
+        "x": 2510,
+        "y": 160,
+        "wires": [
+            [
+                "7504d61816262f7f"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "a724529b712ebaf9",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "3",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1830,
+        "y": 280,
+        "wires": [
+            [
+                "50f8bc1bdb7e6033"
+            ]
+        ]
+    },
+    {
+        "id": "0f741512e8f702f3",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1230,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "f666bdabd651f4d2",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2200,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "83c35c111ad46ab0",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1980,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "7f1eb90d52e97268",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "confirm_send",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "6",
+        "address": "1094",
+        "quantity": 1,
+        "x": 3540,
+        "y": 120,
+        "wires": [
+            [
+                "2e960ec481e27c6b"
+            ]
+        ]
+    },
+    {
+        "id": "7504d61816262f7f",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "cont",
+                "v": "Box Found",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "Box Not Found",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 2910,
+        "y": 160,
+        "wires": [
+            [
+                "b03f330ea3dc1a33"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "0dcfbd8941ed95c2",
+        "type": "modpackqt-master-write",
+        "z": "518bf9c9f9fdd84c",
+        "name": "Sucess_sent_location",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "16",
+        "address": "1025",
+        "quantity": "4",
+        "x": 3340,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b03f330ea3dc1a33",
+        "type": "function",
+        "z": "518bf9c9f9fdd84c",
+        "name": "function 2",
+        "func": "let rawText = msg.payload;\n\nif (rawText) {\n    let heightMatch = rawText.match(/height:\\s*(-?\\d+)/);\n    let xMatch = rawText.match(/X:\\s*(-?\\d+)/);\n    let yMatch = rawText.match(/Y:\\s*(-?\\d+)/);\n    let angleMatch = rawText.match(/Angle:\\s*(-?\\d+)/); // 🛠️ ดักจับมุมองศาเพิ่ม\n\n    if (heightMatch && xMatch && yMatch) {\n        let z_val = parseInt(heightMatch[1]);\n        let x_val = parseInt(xMatch[1]);\n        let y_val = parseInt(yMatch[1]);\n        let angle_val = angleMatch ? parseInt(angleMatch[1]) : 0; // ค่ามุมองศาจริง (ติดลบได้)\n\n        // แปลงค่ามุมเอียงติดลบให้อยู่ในรูปแบบ Modbus 16-bit \n        let modbus_angle = angle_val < 0 ? (65536 + angle_val) : angle_val;\n\n        // 🚀 ส่งแบบตรงๆ เพียวๆ เป็นอาร์เรย์ 4 ช่อง [ X, Y, Z, Angle ]\n        // ซึ่งจะบันทึกเรียงเข้าที่ Register 1025, 1026, 1027 และ 1028 อัตโนมัติ\n        let msgCoordinates = { payload: [x_val, y_val, z_val, modbus_angle] };\n        let msgTrigger = { payload: 1 };\n\n        return [msgCoordinates, msgTrigger];\n    }\n}\n\nreturn [null, null];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3120,
+        "y": 100,
+        "wires": [
+            [
+                "0dcfbd8941ed95c2",
+                "1c884220c9dc01d1",
+                "ee9a58c5bec76bd4"
+            ]
+        ]
+    },
+    {
+        "id": "1c884220c9dc01d1",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 3340,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ee9a58c5bec76bd4",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 3320,
+        "y": 120,
+        "wires": [
+            [
+                "7f1eb90d52e97268"
+            ]
+        ]
+    },
+    {
+        "id": "2e960ec481e27c6b",
+        "type": "modpackqt-master-read",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "server": "0853fb349ef10f34",
+        "targetHost": "",
+        "targetPort": 0,
+        "unitId": 0,
+        "functionCode": "3",
+        "address": "1104",
+        "quantity": 1,
+        "pollInterval": "0",
+        "x": 3950,
+        "y": 120,
+        "wires": [
+            [
+                "d4d66e82be467d1b",
+                "ea1065eae8214992"
+            ]
+        ]
+    },
+    {
+        "id": "d4d66e82be467d1b",
+        "type": "switch",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 4140,
+        "y": 120,
+        "wires": [
+            [
+                "f2cdc87b0431c218"
+            ],
+            [
+                "0a577b4718b4b911"
+            ]
+        ]
+    },
+    {
+        "id": "0a577b4718b4b911",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 4020,
+        "y": 20,
+        "wires": [
+            [
+                "2e960ec481e27c6b"
+            ]
+        ]
+    },
+    {
+        "id": "f2cdc87b0431c218",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 2100,
+        "y": 400,
+        "wires": [
+            [
+                "8b0cadcdc7be9f03"
+            ]
+        ]
+    },
+    {
+        "id": "5135270fa52413a6",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1280,
+        "y": 180,
+        "wires": [
+            [
+                "ee2ca3e7d875bd21"
+            ]
+        ]
+    },
+    {
+        "id": "7fdeae0448c865b8",
+        "type": "delay",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "10",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 740,
+        "y": 340,
+        "wires": [
+            [
+                "8b0cadcdc7be9f03"
+            ]
+        ]
+    },
+    {
+        "id": "ea1065eae8214992",
+        "type": "debug",
+        "z": "518bf9c9f9fdd84c",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 4270,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "f3823fc6e9590e62",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload[0]",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1260,
+        "y": 480,
+        "wires": [
+            [
+                "f1372912e70b84d0"
+            ]
+        ]
+    },
+    {
+        "id": "0302134209e8929a",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload[1]",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1260,
+        "y": 520,
+        "wires": [
+            [
+                "4e5869e13bd6a8f0"
+            ]
+        ]
+    },
+    {
+        "id": "45be568b8e89987c",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload[2]",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1260,
+        "y": 560,
+        "wires": [
+            [
+                "e8e613b11753e49f"
+            ]
+        ]
+    },
+    {
+        "id": "f1372912e70b84d0",
+        "type": "ui_text",
+        "z": "518bf9c9f9fdd84c",
+        "group": "60c189b7d6e21002",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "x [mm]",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1430,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "4e5869e13bd6a8f0",
+        "type": "ui_text",
+        "z": "518bf9c9f9fdd84c",
+        "group": "60c189b7d6e21002",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "y [mm]",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1430,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "e8e613b11753e49f",
+        "type": "ui_text",
+        "z": "518bf9c9f9fdd84c",
+        "group": "60c189b7d6e21002",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "z [mm]",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1430,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "1e0dc65f0d8fd464",
+        "type": "ui_text",
+        "z": "518bf9c9f9fdd84c",
+        "group": "60c189b7d6e21002",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Angle [deg]",
+        "format": "{{msg.payload}}",
+        "layout": "row-right",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1450,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "847bf88419c9b3ee",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload[3]",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1260,
+        "y": 600,
+        "wires": [
+            [
+                "1e0dc65f0d8fd464"
+            ]
+        ]
+    },
+    {
+        "id": "6032679aa411c80e",
+        "type": "change",
+        "z": "518bf9c9f9fdd84c",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1260,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "063b73944022c433",
+        "type": "file in",
+        "z": "518bf9c9f9fdd84c",
+        "name": "picture_label_AI",
+        "filename": "C:\\Users\\USER\\Desktop\\node_red\\data\\detected_result.jpg",
+        "filenameType": "str",
+        "format": "stream",
+        "chunk": false,
+        "sendError": false,
+        "encoding": "none",
+        "allProps": false,
+        "x": 1460,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "339dee21d571b2f8",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus-modpackqt": "3.3.25",
+            "@inteli.city/node-red-contrib-exec-collection": "2.1.0",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
